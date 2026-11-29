@@ -1,7 +1,15 @@
 <?php
 
-$value = getenv('DB_CONNECTION');
+try {
+    require __DIR__ . '/../vendor/autoload.php';
+    $app = require __DIR__ . '/../bootstrap/app.php';
 
-echo 'VALUE=[' . ($value === false ? 'NOT SET' : $value) . ']';
-echo '<br>';
-echo 'LENGTH=' . ($value === false ? 0 : strlen($value));
+    $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
+    $kernel->bootstrap();
+
+    echo 'ENV=[' . env('DB_CONNECTION') . ']';
+    echo '<br>';
+    echo 'CONFIG=[' . config('database.default') . ']';
+} catch (Throwable $e) {
+    echo get_class($e) . ': ' . $e->getMessage();
+}
