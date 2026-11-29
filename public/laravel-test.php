@@ -1,10 +1,23 @@
 <?php
 
-echo 'SYSTEM CA EXISTS: ';
-echo file_exists('/etc/ssl/certs/ca-certificates.crt') ? 'YES' : 'NO';
+require __DIR__ . '/../vendor/autoload.php';
+$app = require __DIR__ . '/../bootstrap/app.php';
 
-echo '<br>SYSTEM CA READABLE: ';
-echo is_readable('/etc/ssl/certs/ca-certificates.crt') ? 'YES' : 'NO';
+$kernel = $app->make(
+    Illuminate\Contracts\Console\Kernel::class
+);
+$kernel->bootstrap();
 
-echo '<br>OPENSSL DEFAULT CA: ';
-print_r(openssl_get_cert_locations());
+$options = config('database.connections.mysql.options', []);
+
+$key = PDO::MYSQL_ATTR_SSL_CA;
+
+echo 'CA ENV: ' . env('MYSQL_ATTR_SSL_CA') . '<br>';
+echo 'CA IN PDO OPTIONS: ' .
+    (isset($options[$key]) ? 'YES' : 'NO') . '<br>';
+
+echo 'PDO CA PATH: ' .
+    ($options[$key] ?? 'NOT SET') . '<br>';
+
+echo 'FILE EXISTS: ' .
+    (file_exists($options[$key] ?? '') ? 'YES' : 'NO');
