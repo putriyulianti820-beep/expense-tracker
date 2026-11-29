@@ -1,7 +1,10 @@
 <?php
 
-echo 'PHP VERSION: ' . PHP_VERSION . '<br>';
-echo 'PDO MYSQL: ' . (extension_loaded('pdo_mysql') ? 'YES' : 'NO') . '<br>';
-echo 'SSL CA EXISTS: ' . (file_exists('/app/certs/isrgrootx1.pem') ? 'YES' : 'NO') . '<br>';
-echo 'SSL CA READABLE: ' . (is_readable('/app/certs/isrgrootx1.pem') ? 'YES' : 'NO') . '<br>';
-echo 'SSL CA SIZE: ' . (file_exists('/app/certs/isrgrootx1.pem') ? filesize('/app/certs/isrgrootx1.pem') : 0);
+echo 'SYSTEM CA EXISTS: ';
+echo file_exists('/etc/ssl/certs/ca-certificates.crt') ? 'YES' : 'NO';
+
+echo '<br>SYSTEM CA READABLE: ';
+echo is_readable('/etc/ssl/certs/ca-certificates.crt') ? 'YES' : 'NO';
+
+echo '<br>OPENSSL DEFAULT CA: ';
+print_r(openssl_get_cert_locations());
