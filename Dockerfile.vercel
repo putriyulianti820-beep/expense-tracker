@@ -30,7 +30,7 @@ RUN chown -R www-data:www-data storage bootstrap/cache
 ENV SERVER_NAME=:80
 ENV APP_ENV=production
 ENV APP_DEBUG=false
-ENV MYSQL_ATTR_SSL_CA=/app/certs/isrgrootx1.pem
+ENV MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt
 EXPOSE 80
 
 CMD ["frankenphp", "php-server", "--root", "/app/public", "--listen", "0.0.0.0:80"]
